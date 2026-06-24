@@ -1,0 +1,11 @@
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\bin\Debug\net8.0\Translator.Core.deps.json
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\bin\Debug\net8.0\Translator.Core.dll
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\bin\Debug\net8.0\Translator.Core.pdb
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\Translator.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\Translator.Core.AssemblyInfoInputs.cache
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\Translator.Core.AssemblyInfo.cs
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\Translator.Core.csproj.CoreCompileInputs.cache
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\Translator.Core.dll
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\refint\Translator.Core.dll
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\Translator.Core.pdb
+C:\Users\Maks ON\Desktop\SD_2-main\SD_2-main\C#\Translator\Translator.Core\obj\Debug\net8.0\ref\Translator.Core.dll

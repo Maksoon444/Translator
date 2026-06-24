@@ -1,0 +1,146 @@
+Microsoft (R) Macro Assembler Version 5.00                  6/24/26 19:01:06
+                                                             Page     1-1
+
+
+       1 0000				data segment 
+       2 0000  0001			number  dw    1 
+       3 0002  0001			test  dw    1 
+compile.asm(3): warning A4016: Reserved word used as symbol: TEST
+       4 0004  0001			xored  dw    1 
+       5 0006  0020[			PRINT_BUF DW ' ' DUP(10) 
+       6	   000A			
+       7			 ]	
+       8				
+       9 0046  0024			BUFEND    DW '$' 
+      10 0048				data ends 
+      11 0000				stk segment stack 
+      12 0000  0100[			db 256 dup ("?") 
+      13	   3F			
+      14			 ]	
+      15				
+      16 0100				stk ends 
+      17 0000				code segment 
+      18				assume cs:code,ds:data,ss:stk 
+      19 0000				start: 
+      20 0000				main proc 
+      21 0000  B8 ---- R		mov ax,data 
+      22 0003  8E D8			mov ds,ax 
+      23 0005  B8 304D			mov ax, 12365 
+      24 0008  50			push ax 
+      25 0009  58			pop ax 
+      26 000A  A3 0000 R		mov number, ax 
+      27 000D  A1 0000 R		mov ax, number 
+      28 0010  50			push ax 
+      29 0011  B8 0001			mov ax, 1 
+      30 0014  50			push ax 
+      31 0015  5B			pop bx 
+      32 0016  58			pop ax 
+      33 0017  03 C3			add ax, bx 
+      34 0019  50			push ax 
+      35 001A  B8 0002			mov ax, 2 
+      36 001D  50			push ax 
+      37 001E  A1 0000 R		mov ax, number 
+      38 0021  50			push ax 
+      39 0022  5B			pop bx 
+      40 0023  58			pop ax 
+      41 0024  33 D2			xor dx, dx 
+      42 0026  F7 F3			div bx 
+      43 0028  8B C0			mov ax, al 
+compile.asm(37): warning A4031: Operand types must match
+      44 002A  50			push ax 
+      45 002B  B8 0005			mov ax, 5 
+      46 002E  50			push ax 
+      47 002F  5B			pop bx 
+      48 0030  58			pop ax 
+      49 0031  2B C3			sub ax, bx 
+      50 0033  50			push ax 
+      51 0034  5B			pop bx 
+      52 0035  58			pop ax 
+Microsoft (R) Macro Assembler Version 5.00                  6/24/26 19:01:06
+                                                             Page     1-2
+
+
+      53 0036  F7 E3			mul bx 
+      54 0038  50			push ax 
+      55 0039  58			pop ax 
+      56 003A  A3 0002 R		mov test, ax 
+      57 003D  B8 0005			mov ax, 5 
+      58 0040  50			push ax 
+      59 0041  B8 0003			mov ax, 3 
+      60 0044  50			push ax 
+      61 0045  5B			pop bx 
+      62 0046  58			pop ax 
+      63 0047  33 C3			xor ax, bx 
+      64 0049  50			push ax 
+      65 004A  58			pop ax 
+      66 004B  A3 0004 R		mov xored, ax 
+      67 004E  A1 0002 R		mov ax, test 
+      68 0051  50			push ax 
+      69 0052  E8 005B R		CALL PRINT 
+      70 0055  58			pop ax 
+      71 0056  B8 4C00			mov ax,4c00h 
+      72 0059  CD 21			int 21h 
+      73 005B				main endp 
+      74 005B				PRINT PROC NEAR 
+      75 005B  B9 000A			MOV CX, 10 
+      76 005E  BF 0040			MOV DI, BUFEND - PRINT_BUF 
+      77 0061				PRINT_LOOP: 
+      78 0061  BA 0000			MOV DX, 0 
+      79 0064  F7 F1			DIV CX 
+      80 0066  80 C2 30			ADD DL, '0' 
+      81 0069  88 95 0005 R		MOV [PRINT_BUF + DI - 1], DL 
+compile.asm(75): warning A4031: Operand types must match
+      82 006D  4F			DEC DI 
+      83 006E  3C 00			CMP AL, 0 
+      84 0070  75 EF			JNE PRINT_LOOP 
+      85 0072  8D 16 0006 R		LEA DX, PRINT_BUF 
+      86 0076  03 D7			ADD DX, DI 
+      87 0078  B4 09			MOV AH, 09H 
+      88 007A  CD 21			INT 21H 
+      89 007C  C3			RET 
+      90 007D				PRINT ENDP 
+      91 007D				code ends 
+      92				end main 
+Microsoft (R) Macro Assembler Version 5.00                  6/24/26 19:01:06
+                                                             Symbols-1
+
+
+Segments and Groups:
+
+                N a m e         	Length	 Align	Combine Class
+
+CODE . . . . . . . . . . . . . .  	007D	PARA	NONE	
+DATA . . . . . . . . . . . . . .  	0048	PARA	NONE	
+STK  . . . . . . . . . . . . . .  	0100	PARA	STACK	
+
+Symbols:            
+
+                N a m e         	Type	 Value	 Attr
+
+BUFEND . . . . . . . . . . . . .  	L WORD	0046	DATA
+
+MAIN . . . . . . . . . . . . . .  	N PROC	0000	CODE	Length = 005B
+
+NUMBER . . . . . . . . . . . . .  	L WORD	0000	DATA
+
+PRINT  . . . . . . . . . . . . .  	N PROC	005B	CODE	Length = 0022
+PRINT_BUF  . . . . . . . . . . .  	L WORD	0006	DATA	Length = 0020
+PRINT_LOOP . . . . . . . . . . .  	L NEAR	0061	CODE
+
+START  . . . . . . . . . . . . .  	L NEAR	0000	CODE
+
+TEST . . . . . . . . . . . . . .  	L WORD	0002	DATA
+
+XORED  . . . . . . . . . . . . .  	L WORD	0004	DATA
+
+@FILENAME  . . . . . . . . . . .  	TEXT  compile		
+
+
+     86 Source  Lines
+     86 Total   Lines
+     14 Symbols
+
+  50542 + 466002 Bytes symbol space free
+
+      3 Warning Errors
+      0 Severe  Errors

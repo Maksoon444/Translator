@@ -1,0 +1,7 @@
+
+ Start  Stop   Length Name                   Class
+ 00000H 00047H 00048H DATA                   
+ 00050H 0014FH 00100H STK                    
+ 00150H 001CCH 0007DH CODE                   
+
+Program entry point at 0015:0000
