@@ -1,0 +1,25 @@
+Var number, sum, test, xored, counter :Integer;
+
+Begin
+    number := 12365;
+    test := (number + 1) * (2 / number - 5);
+    xored := 5 ~ 3;
+    
+    counter := 0;
+    For counter := 1 To 5 Do
+        sum := sum + counter;
+    EndWhile;
+    
+    Switch number Of
+        Case 12365:
+            Print number;
+            Break;
+        Default:
+            Print 0;
+    End;
+    
+End;
+
+Print test;
+Print xored;
+Print sum;

@@ -1,0 +1,8 @@
+Var number, test :Integer;
+
+Begin
+    number := 12365;
+    test := (number + 1) * (2 / number - 5);
+End;
+
+Print test;
